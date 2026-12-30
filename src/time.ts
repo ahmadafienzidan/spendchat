@@ -37,6 +37,11 @@ export function weekRange(date: Date): DateRange {
 	return { from, to: addDays(from, 6) };
 }
 
+export function lastWeekRange(date: Date): DateRange {
+	const { from } = weekRange(date);
+	return { from: addDays(from, -7), to: addDays(from, -1) };
+}
+
 export function monthRange(month: string): DateRange {
 	const [year, monthNumber] = month.split("-").map(Number);
 	const lastDay = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();

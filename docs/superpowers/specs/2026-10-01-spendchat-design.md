@@ -13,7 +13,7 @@
 
 1. Log an expense in one short message: `bensin 50`.
 2. Log several expenses in one message, one per line.
-3. Get today / this week / this month summaries in the chat.
+3. Get today / this week / this month / last week / last month summaries in the chat.
 4. Undo a wrong message from the chat.
 5. Review, correct, and categorize expenses in a mobile-friendly dashboard.
 
@@ -201,6 +201,8 @@ A message is a command only if its **whole text**, trimmed, lowercased, and with
 | `hari ini` | `today` | — | Today's total and per-category totals |
 | `minggu ini` | `this week` | — | Same for this Monday–Sunday |
 | `bulan ini` | `this month` | — | Same for this month, titled with the month name |
+| `minggu lalu` | `last week` | — | Same for the previous Monday–Sunday |
+| `bulan lalu` | `last month` | — | Same for the previous month, titled with the month name |
 | `hapus` | `undo` | Deletes all expenses from the most recently saved message | List of deleted expenses, or `Belum ada catatan.` |
 | `dashboard` | `dashboard` | Creates a login token | Login link |
 | `bantuan` | `help` | — | Help text |
@@ -307,7 +309,7 @@ Summary (categories by total, largest first; ties alphabetical):
 • Transport: Rp620.000
 ```
 
-Titles: `Hari ini`, `Minggu ini`, or the month name (`Oktober 2026`). With no data: `📊 Hari ini: Rp0` then `Belum ada catatan.`
+Titles: `Hari ini`, `Minggu ini`, `Minggu lalu`, or the month name (`Oktober 2026`). With no data: `📊 Hari ini: Rp0` then `Belum ada catatan.`
 
 Undo:
 
@@ -333,8 +335,8 @@ Cara mencatat: tulis keterangan + nominal.
 • kemarin parkir 5rb → dicatat ke kemarin
 Bisa banyak baris sekaligus, satu baris satu pengeluaran.
 
-Perintah: hari ini · minggu ini · bulan ini · hapus · dashboard · bantuan
-English: today · this week · this month · undo · help · yesterday
+Perintah: hari ini · minggu ini · bulan ini · minggu lalu · bulan lalu · hapus · dashboard · bantuan
+English: today · this week · this month · last week · last month · undo · help · yesterday
 ```
 
 Non-text message (photo, voice note, sticker, location…): `Aku cuma bisa baca teks 🙏`
@@ -478,7 +480,7 @@ Vitest in Node. Before each test, a fresh in-memory SQLite database is created a
 | parser | every row of sections 7.3 and 7.4; meal-time boundaries 03:59, 04:00, 10:59, 11:00, 14:59, 15:00, 17:59, 18:00; WIB date near midnight UTC; command detection in both languages incl. `hari ini makan 20` and `constructor`; `yesterday` prefix |
 | db | save + marker atomically, tag memory, undo grouping, range sums, ordering, edit/delete, keyword CRUD, token single-use and expiry |
 | replies | exact texts of section 7.5 |
-| bot | multi-line save, tag reuse, `kemarin` excluded from today's total, three summaries, undo, login link, help, non-text |
+| bot | multi-line save, tag reuse, `kemarin` excluded from today's total, five summaries, undo, login link, help, non-text |
 | webhook | handshake, bad signature, unknown sender, status event, duplicate delivery, re-delivered `hapus`, send failure keeps data |
 | auth | session signing/expiry/tampering, GET does not consume token, cookie flags, reused/expired/unknown token, redirects |
 | dashboard / categories | totals and comparison, category filter, past-month average, invalid month, edit/validation/delete, keyword add/change/delete |

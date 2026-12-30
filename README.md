@@ -12,6 +12,7 @@ Personal expense tracker: log expenses by chatting a WhatsApp bot, review them i
 | `kemarin parkir 5rb` / `yesterday parkir 5rb` | dated yesterday |
 | several lines | one expense per line |
 | `hari ini` / `minggu ini` / `bulan ini` (or `today` / `this week` / `this month`) | summary |
+| `minggu lalu` / `bulan lalu` (or `last week` / `last month`) | summary of the previous week or month |
 | `hapus` / `undo` | undo the last message |
 | `dashboard` | one-time login link |
 | `bantuan` / `help` | help |

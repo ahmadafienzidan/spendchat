@@ -67,6 +67,27 @@ describe("handleMessage", () => {
 		);
 	});
 
+	it("summarizes last week and last month", async () => {
+		await send("m1", "bensin 50");
+		await send("m2", "cuci 18", new Date("2026-09-27T05:00:00Z"));
+		await send("m3", "makan siang 20", new Date("2026-09-21T05:00:00Z"));
+		await send("m4", "buku 100", new Date("2026-09-20T05:00:00Z"));
+
+		expect(await send("c1", "minggu lalu")).toBe(
+			"📊 Minggu lalu: Rp38.000\n• Makan: Rp20.000\n• Laundry: Rp18.000",
+		);
+		expect(await send("c2", "bulan lalu")).toBe(
+			"📊 September 2026: Rp138.000\n• Lainnya: Rp100.000\n• Makan: Rp20.000\n• Laundry: Rp18.000",
+		);
+	});
+
+	it("summarizes December as last month in January", async () => {
+		await send("m1", "bensin 50", new Date("2026-12-31T05:00:00Z"));
+		expect(
+			await send("c1", "bulan lalu", new Date("2027-01-31T05:00:00Z")),
+		).toBe("📊 Desember 2026: Rp50.000\n• Transport: Rp50.000");
+	});
+
 	it("undoes the whole last message", async () => {
 		await send("m1", "buku 45");
 		await send("m2", "bensin 50\ncuci 18");

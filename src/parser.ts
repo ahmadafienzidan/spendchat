@@ -33,6 +33,8 @@ export type Command =
 	| "today"
 	| "week"
 	| "month"
+	| "last_week"
+	| "last_month"
 	| "undo"
 	| "dashboard"
 	| "help";
@@ -66,12 +68,16 @@ const COMMANDS = new Map<string, Command>([
 	["hari ini", "today"],
 	["minggu ini", "week"],
 	["bulan ini", "month"],
+	["minggu lalu", "last_week"],
+	["bulan lalu", "last_month"],
 	["hapus", "undo"],
 	["dashboard", "dashboard"],
 	["bantuan", "help"],
 	["today", "today"],
 	["this week", "week"],
 	["this month", "month"],
+	["last week", "last_week"],
+	["last month", "last_month"],
 	["undo", "undo"],
 	["help", "help"],
 ]);

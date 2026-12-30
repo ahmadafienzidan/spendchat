@@ -9,8 +9,8 @@ export const HELP_TEXT = [
 	"• kemarin parkir 5rb → dicatat ke kemarin",
 	"Bisa banyak baris sekaligus, satu baris satu pengeluaran.",
 	"",
-	"Perintah: hari ini · minggu ini · bulan ini · hapus · dashboard · bantuan",
-	"English: today · this week · this month · undo · help · yesterday",
+	"Perintah: hari ini · minggu ini · bulan ini · minggu lalu · bulan lalu · hapus · dashboard · bantuan",
+	"English: today · this week · this month · last week · last month · undo · help · yesterday",
 ].join("\n");
 
 export const NON_TEXT_REPLY = "Aku cuma bisa baca teks 🙏";

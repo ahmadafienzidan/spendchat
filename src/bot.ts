@@ -16,7 +16,15 @@ import {
 	summaryReply,
 	undoReply,
 } from "./replies";
-import { dayRange, monthLabel, monthRange, weekRange, wibMonth } from "./time";
+import {
+	dayRange,
+	lastWeekRange,
+	monthLabel,
+	monthRange,
+	shiftMonth,
+	weekRange,
+	wibMonth,
+} from "./time";
 import type { IncomingMessage } from "./whatsapp";
 
 export function handleMessage(
@@ -53,6 +61,18 @@ export function handleMessage(
 			);
 		case "month": {
 			const month = wibMonth(message.sentAt);
+			return summaryReply(
+				monthLabel(month),
+				categoryTotals(db, monthRange(month)),
+			);
+		}
+		case "last_week":
+			return summaryReply(
+				"Minggu lalu",
+				categoryTotals(db, lastWeekRange(message.sentAt)),
+			);
+		case "last_month": {
+			const month = shiftMonth(wibMonth(message.sentAt), -1);
 			return summaryReply(
 				monthLabel(month),
 				categoryTotals(db, monthRange(month)),
